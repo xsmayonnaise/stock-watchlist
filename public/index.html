@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Watchlist</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 12px;
+      background-color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+    input {
+      padding: 8px;
+      width: 60%;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    button {
+      padding: 8px 12px;
+      font-size: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .delete-btn {
+      background: #dc3545;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .delete-btn:hover {
+      background: #a71d2a;
+    }
+    #spinner {
+      display: none;
+      margin: 18px auto 12px auto;
+      text-align: center;
+    }
+    .loader {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #007bff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>My Stock Watchlist</h1>
+  <form id="addStockForm">
+    <input 
+      type="text" 
+      id="stockName" 
+      maxlength="5" 
+      minlength="1" 
+      required 
+      placeholder="Enter stock (A–Z only)"
+    >
+    <button type="submit">Add</button>
+  </form>
+  <h2>Watchlist</h2>
+  <button id="viewWatchlist">View Watchlist</button>
+  <button id="hideWatchlist" style="display:none;">Hide Watchlist</button>
+
+  <div id="spinner">
+    <div class="loader"></div>
+  </div>
+
+  <ul id="watchlist" style="display:none;"></ul>
+  <script src="app.js"></script>
+</body>
+</html>
